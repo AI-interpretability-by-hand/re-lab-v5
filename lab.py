@@ -4,10 +4,6 @@ import json
 import numpy as np
 
 
-def todo(name):
-    raise NotImplementedError(f"Complete {name} in lab.py · 请在 lab.py 补全 {name}")
-
-
 def v5():
     """Follow a memory perturbation under alternating keys and queries."""
     alpha, beta = .8, .75
@@ -15,8 +11,7 @@ def v5():
     change = e1.copy()
     rows = [[0, 1., 1., 1.]]
     for t, (key, query) in enumerate([(e2, e2), (e1, e1), (e2, e1)], 1):
-        # TODO change · See README.md for the exercise.
-        change = todo("change")
+        change = alpha * (change - beta * key * (key @ change))
         rows.append([t, np.linalg.norm(change), query @ change, 0.])
     return dict(columns=["step", "state_norm", "memory_edit", "output_edit"], rows=rows)
 
